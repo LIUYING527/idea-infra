@@ -1,0 +1,6 @@
+{
+  "name": "toy-variant",
+  "hypothesis": "Demonstrate comparing a threshold change on synthetic fixtures.",
+  "cwd": ".",
+  "command": ["{python}", "experiment.py", "--threshold", "0.5"]
+}

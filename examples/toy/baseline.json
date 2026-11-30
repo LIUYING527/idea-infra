@@ -1,0 +1,6 @@
+{
+  "name": "toy-baseline",
+  "hypothesis": "Demonstrate recording a baseline, not a scientific claim.",
+  "cwd": ".",
+  "command": ["{python}", "experiment.py", "--threshold", "0.7"]
+}

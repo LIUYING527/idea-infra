@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idea-infra"
+version = "0.1.0"
+description = "A small, local-first foundation for traceable research experiments."
+requires-python = ">=3.10"
+dependencies = []
+license = {text = "MIT"}
+
+[project.scripts]
+idea = "idea_infra.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["idea_infra*"]
