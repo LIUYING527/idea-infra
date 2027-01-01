@@ -10,19 +10,37 @@ remote execution, training orchestration, and VLN integration are roadmap items,
 
 ## Quick start
 
-Python 3.10+; no runtime dependencies. From the repository root:
+Use Python 3.10 or newer. The runner uses only the standard library. Run either
+example from the repository root. Each command captures the new run directory,
+so you can compare the two results without looking up their IDs.
 
-```bash
-python -m idea_infra run examples/toy/baseline.json
-python -m idea_infra run examples/toy/variant.json
-python -m idea_infra compare runs/<baseline-run-id> runs/<variant-run-id>
+**PowerShell**
+
+```powershell
+$baseline = python -m idea_infra run examples/toy/baseline.json
+$variant = python -m idea_infra run examples/toy/variant.json
+python -m idea_infra compare "$baseline" "$variant"
 ```
 
-Each run prints its output directory. Use those directories in the comparison command.
-Optionally install with `python -m pip install -e .` to use the `idea` CLI.
+**Bash**
 
-The toy example reports accuracy of 0.75 and 1.0. It demonstrates bookkeeping on synthetic
-fixtures only; it is not a benchmark or evidence of a research improvement.
+```bash
+baseline=$(python -m idea_infra run examples/toy/baseline.json)
+variant=$(python -m idea_infra run examples/toy/variant.json)
+python -m idea_infra compare "$baseline" "$variant"
+```
+
+You should see the following comparison for the eight synthetic samples.
+
+| Metric | Baseline | Variant | Delta |
+|---|---:|---:|---:|
+| accuracy | 0.75 | 1.0 | 0.25 |
+| samples | 8 | 8 | 0 |
+
+The toy experiment changes the classification threshold from 0.7 to 0.5.
+These numbers demonstrate how the comparison works on a fixed fixture.
+Each run keeps its files under `runs/`. To use the shorter `idea` command,
+install the project with `python -m pip install -e .`.
 
 ## Bring your experiment
 
